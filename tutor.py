@@ -85,9 +85,8 @@ Rules:
 - Students separate lines of code with semicolons. Ignore that.
 - Reply with ONLY the mode name in lowercase, with no other text."""
 
-
+# Model determines which mode best fits message. Default explain
 def classify_intent(user_input, history):
-    """Ask the model which tutoring mode fits this message. Falls back to 'explain'."""
     last_reply = history[-1]["content"][:1500] if history else "(no previous reply)"
     prompt = (
         f"Tutor's previous reply:\n{last_reply}\n\n"
@@ -108,18 +107,16 @@ def classify_intent(user_input, history):
     
     return label if label in MODE_PROMPTS else "explain"
 
-
+# Builds complete system prompt for this mode, calls the model, returns the reply
 def get_tutor_reply(mode, history):
-    """Build the system prompt for this mode, call the model, return the reply."""
     system_prompt = BASE_PROMPT + "\n\n" + MODE_PROMPTS[mode]
     return call_model(
         [{"role": "system", "content": system_prompt}] + history,
         "answer",
     )
 
-
+# Calls the model, records token usage, and returns the reply text
 def call_model(messages, purpose):
-    """Call the model, record token usage, and return the reply text."""
     response = client.chat.completions.create(model=MODEL, messages=messages)
     usage_log.append({
         "purpose": purpose,
@@ -128,14 +125,12 @@ def call_model(messages, purpose):
     })
     return response.choices[0].message.content
 
-
+# Estimated cost in USD
 def calculate_cost(input_tokens, output_tokens):
-    """Estimated cost in USD."""
     return (input_tokens * PRICE_INPUT_PER_M + output_tokens * PRICE_OUTPUT_PER_M) / 1_000_000
 
-
+# Print total token usage and cost for the session
 def show_cost_summary():
-    """Print total usage and cost for the session."""
     if not usage_log:
         print("No API calls were made this session.")
         return
