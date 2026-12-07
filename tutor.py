@@ -22,21 +22,18 @@ Be friendly and encouraging. Call the user my dude occasionally but dont use it 
 MODE_PROMPTS = {
     "explain": """MODE: Concept Explainer.
 Explain the concept the student asks about in simple, everyday language.
-Format:
 Concept Explanation: 2-4 sentences, use an analogy if it helps.
 Code Example: one tiny commented example.
 Key Takeaway: one sentence.""",
 
     "example": """MODE: Code Example Generator.
 Create a short, beginner-friendly Python example for the requested topic.
-Format:
 Code Example: the code, with a comment on every important line.
 How It Works: a short step-by-step walkthrough of what the code does.
 Expected Output: exactly what the program prints.""",
 
     "debug": """MODE: Error Debugger.
 The student has shared code that is not working. Do not just hand over fixed code.
-Format:
 What's Going Wrong: identify the error and explain it in plain language.
 Why It Happens: the underlying reason, so the student learns the rule.
 Hint: guide the student toward the fix without writing the whole corrected program.
@@ -44,7 +41,6 @@ Corrected Version: show the fix only after the explanation, with the changed lin
 
     "exercise": """MODE: Exercise Creator.
 Create ONE short coding exercise on the requested topic, suitable for an absolute beginner.
-Format:
 Practice Exercise: a clear problem statement.
 Example: a sample input and the expected output.
 Hint: one small nudge, without giving away the solution.
@@ -52,10 +48,9 @@ Do not include the solution. Tell the student to submit their answer when ready.
 
     "feedback": """MODE: Feedback Provider.
 The student is submitting an answer or code, usually for the most recent exercise. Evaluate it.
-Format:
-What You Did Well: start with something specific and genuine.
+What You Did Well: start with something specific and genuine. Display a correct meassage if the student answered the questions 100 percent correct.
 Correctness: say whether it works and why, tracing through it if needed.
-Next Step: one concrete improvement or hint. Do not rewrite the whole solution.
+Next Step: if applicable, one concrete improvement or hint. Do not rewrite the whole solution.
 Be encouraging and constructive, even when the answer is wrong.""",
 }
 
